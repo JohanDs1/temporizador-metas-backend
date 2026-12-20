@@ -8,8 +8,31 @@ datasource db {
 }
 
 /// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
-model users {
-  name String? @unique @db.VarChar(50)
+model User {
+  id        Int      @id @default(autoincrement())
+  username  String   @unique @db.VarChar(50)
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
 
-  @@ignore
+  goals Goal[]
+
+  @@map("users")
+}
+
+model Goal {
+  id          Int       @id @default(autoincrement())
+  userId      Int       @map("user_id")
+  name        String    @db.VarChar(100)
+  description String?   @db.Text
+  startDate   DateTime  @map("start_date") @db.Timestamp(3)
+  targetDate  DateTime  @map("target_date") @db.Timestamp(3)
+  completed   Boolean   @default(false)
+  createdAt   DateTime  @default(now()) @map("created_at")
+  updatedAt   DateTime  @updatedAt @map("updated_at")
+  deletedAt   DateTime? @map("deleted_at") @db.Timestamp(3)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, deletedAt], map: "idx_goals_user_deleted")
+  @@map("goals")
 }
