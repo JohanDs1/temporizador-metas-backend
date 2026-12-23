@@ -1,38 +1,46 @@
+import type { Request, Response } from "express";
 import {
   findGoalsByUserId,
-  findGoalById,
+  /* findGoalById,
   createGoal,
   updateGoal,
-  deleteGoal
-} from './goal.model.js'
+  deleteGoal */
+} from "./goal.model.js";
 
-export const getGoals = async (req, res) => {
+export const getGoals = async (req: Request, res: Response) => {
   try {
-    const { userId } = req.query
+    const { userId } = req.query;
 
     if (!userId) {
       return res.status(400).json({
         success: false,
-        message: 'User ID is requerido'
-      })
+        message: "User ID es requerido",
+      });
     }
 
-    const goals = await findGoalsByUserId(userId)
+    const goals = await findGoalsByUserId(Number(userId));
+
+    if (goals.length === 0) {
+      return res.status(200).json({
+        success: true,
+        goals,
+      });
+    }
 
     return res.status(200).json({
       success: true,
-      goals
-    })
+      goals,
+    });
   } catch (error) {
-    console.error('Error al obtener las metas:', error)
+    console.error("Error al obtener las metas:", error);
 
     return res.status(500).json({
       success: false,
-      message: 'Internal server error'
-    })
+      message: "Internal server error",
+    });
   }
-}
-
+};
+/* 
 export const getGoalById = async (req, res) => {
   try {
     const { id } = req.params
@@ -195,4 +203,4 @@ export const deleteExistingGoal = async (req, res) => {
       message: 'Internal server error'
     })
   }
-}
+} */

@@ -2,22 +2,22 @@ import { Router } from 'express'
 
 import {
   getGoals,
-  getGoalById,
+/*   getGoalById,
   createNewGoal,
   updateExistingGoal,
-  deleteExistingGoal
+  deleteExistingGoal */
 } from './goal.controller.js'
 
 const router = Router()
 
 router.get('/', getGoals)
 
-router.get('/:id', getGoalById)
+/* router.get('/:id', getGoalById)
 
 router.post('/', createNewGoal)
 
 router.patch('/:id', updateExistingGoal)
 
-router.delete('/:id', deleteExistingGoal)
+router.delete('/:id', deleteExistingGoal) */
 
 export default router

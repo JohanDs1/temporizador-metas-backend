@@ -1,27 +1,23 @@
-import pool from '../config/database.js'
+import { prisma } from "../config/prisma.js";
 
-export const findGoalsByUserId = async (userId) => {
-  const [rows] = await pool.query(
-    `SELECT 
-      id,
-      user_id,
-      name,
-      description,
-      start_date,
-      target_date,
-      completed,
-      created_at,
-      updated_at
-    FROM goals
-    WHERE user_id = ?
-      AND deleted_at IS NULL
-    ORDER BY target_date ASC`,
-    [userId]
-  )
+export const findGoalsByUserId = async (userId: number) => {
+  const goals = await prisma.goal.findMany({
+    where: {
+      userId,
+      deletedAt: null,
+    },
+    omit: {
+      deletedAt: true,
+    },
+    orderBy: {
+      targetDate: "asc",
+    },
+  });
 
-  return rows
-}
+  return goals;
+};
 
+/* 
 export const findGoalById = async (id, userId) => {
   const [rows] = await pool.query(
     `SELECT 
@@ -123,4 +119,4 @@ export const deleteGoal = async (id, userId) => {
   )
 
   return result.affectedRows > 0
-}
+} */
