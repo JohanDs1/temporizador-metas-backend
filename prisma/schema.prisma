@@ -9,7 +9,7 @@ datasource db {
 
 /// The underlying table does not contain a valid unique identifier and can therefore currently not be handled by Prisma Client.
 model User {
-  id        Int      @id @default(autoincrement())
+  id        String   @id @default(uuid(7))
   username  String   @unique @db.VarChar(50)
   createdAt DateTime @default(now()) @map("created_at")
   updatedAt DateTime @updatedAt @map("updated_at")
@@ -20,8 +20,8 @@ model User {
 }
 
 model Goal {
-  id          Int       @id @default(autoincrement())
-  userId      Int       @map("user_id")
+  id          String    @id @default(uuid(7))
+  userId      String    @map("user_id")
   name        String    @db.VarChar(100)
   description String?   @db.Text
   startDate   DateTime  @map("start_date") @db.Timestamp(3)

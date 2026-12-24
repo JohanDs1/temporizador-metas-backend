@@ -1,6 +1,6 @@
 import { prisma } from "../config/prisma.js";
 
-export const findGoalsByUserId = async (userId: number) => {
+export const findGoalsByUserId = async (userId: string) => {
   const goals = await prisma.goal.findMany({
     where: {
       userId,
@@ -17,25 +17,7 @@ export const findGoalsByUserId = async (userId: number) => {
   return goals;
 };
 
-export const findGoalById = async (id: number, userId: number) => {
-  /* const [rows] = await pool.query(
-    `SELECT 
-      id,
-      user_id,
-      name,
-      description,
-      start_date,
-      target_date,
-      completed,
-      created_at,
-      updated_at
-    FROM goals
-    WHERE id = ?
-      AND user_id = ?
-      AND deleted_at IS NULL`,
-    [id, userId]
-  ) */
-
+export const findGoalById = async (id: string, userId: string) => {
   const goal = await prisma.goal.findUnique({
     where: {
       id,

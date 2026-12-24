@@ -18,7 +18,7 @@ export const getGoals = async (req: Request, res: Response) => {
       });
     }
 
-    const goals = await findGoalsByUserId(Number(userId));
+    const goals = await findGoalsByUserId(String(userId));
 
     if (goals.length === 0) {
       return res.status(200).json({
@@ -53,7 +53,7 @@ export const getGoalById = async (req: Request, res: Response) => {
       })
     }
 
-    const goal = await findGoalById(Number(id), Number(userId))
+    const goal = await findGoalById(String(id), String(userId))
 
     if (!goal) {
       return res.status(404).json({
