@@ -1,10 +1,10 @@
 import type { Request, Response } from "express";
 import {
   findGoalsByUserId,
-  /* findGoalById,
-  createGoal,
-  updateGoal,
-  deleteGoal */
+  findGoalById,
+  // createGoal,
+  // updateGoal,
+  // deleteGoal
 } from "./goal.model.js";
 
 export const getGoals = async (req: Request, res: Response) => {
@@ -40,8 +40,8 @@ export const getGoals = async (req: Request, res: Response) => {
     });
   }
 };
-/* 
-export const getGoalById = async (req, res) => {
+
+export const getGoalById = async (req: Request, res: Response) => {
   try {
     const { id } = req.params
     const { userId } = req.query
@@ -53,7 +53,7 @@ export const getGoalById = async (req, res) => {
       })
     }
 
-    const goal = await findGoalById(id, userId)
+    const goal = await findGoalById(Number(id), Number(userId))
 
     if (!goal) {
       return res.status(404).json({
@@ -76,7 +76,7 @@ export const getGoalById = async (req, res) => {
   }
 }
 
-export const createNewGoal = async (req, res) => {
+/* export const createNewGoal = async (req, res) => {
   try {
     const {
       userId,
@@ -113,9 +113,9 @@ export const createNewGoal = async (req, res) => {
       message: 'Internal server error'
     })
   }
-}
+} */
 
-export const updateExistingGoal = async (req, res) => {
+/* export const updateExistingGoal = async (req, res) => {
   try {
     const { id } = req.params
     const {
@@ -171,9 +171,9 @@ export const updateExistingGoal = async (req, res) => {
       message: 'Internal server error'
     })
   }
-}
+} */
 
-export const deleteExistingGoal = async (req, res) => {
+/* export const deleteExistingGoal = async (req, res) => {
   try {
     const { id } = req.params
     const { userId } = req.query

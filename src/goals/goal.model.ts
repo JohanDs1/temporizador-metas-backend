@@ -17,9 +17,8 @@ export const findGoalsByUserId = async (userId: number) => {
   return goals;
 };
 
-/* 
-export const findGoalById = async (id, userId) => {
-  const [rows] = await pool.query(
+export const findGoalById = async (id: number, userId: number) => {
+  /* const [rows] = await pool.query(
     `SELECT 
       id,
       user_id,
@@ -35,12 +34,23 @@ export const findGoalById = async (id, userId) => {
       AND user_id = ?
       AND deleted_at IS NULL`,
     [id, userId]
-  )
+  ) */
 
-  return rows[0]
-}
+  const goal = await prisma.goal.findUnique({
+    where: {
+      id,
+      userId,
+      deletedAt: null,
+    },
+    omit: {
+      deletedAt: true,
+    },
+  });
 
-export const createGoal = async ({
+  return goal;
+};
+
+/* export const createGoal = async ({
   userId,
   name,
   description,
@@ -66,9 +76,9 @@ export const createGoal = async ({
   )
 
   return findGoalById(result.insertId, userId)
-}
+} */
 
-export const updateGoal = async (
+/* export const updateGoal = async (
   id,
   userId,
   {
@@ -106,9 +116,9 @@ export const updateGoal = async (
   }
 
   return findGoalById(id, userId)
-}
+} */
 
-export const deleteGoal = async (id, userId) => {
+/* export const deleteGoal = async (id, userId) => {
   const [result] = await pool.query(
     `UPDATE goals
     SET deleted_at = CURRENT_TIMESTAMP
