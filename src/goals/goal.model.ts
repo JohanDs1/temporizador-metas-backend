@@ -17,11 +17,10 @@ export const findGoalsByUserId = async (userId: string) => {
   return goals;
 };
 
-export const findGoalById = async (id: string, userId: string) => {
+export const findGoalById = async (id: string) => {
   const goal = await prisma.goal.findUnique({
     where: {
       id,
-      userId,
       deletedAt: null,
     },
     omit: {
@@ -32,33 +31,31 @@ export const findGoalById = async (id: string, userId: string) => {
   return goal;
 };
 
-/* export const createGoal = async ({
+export const createGoal = async ({
   userId,
   name,
   description,
   startDate,
-  targetDate
+  targetDate,
+}: {
+  userId: string;
+  name: string;
+  description?: string | null ;
+  startDate: string;
+  targetDate: string;
 }) => {
-  const [result] = await pool.query(
-    `INSERT INTO goals (
-      user_id,
-      name,
-      description,
-      start_date,
-      target_date
-    )
-    VALUES (?, ?, ?, ?, ?)`,
-    [
+  const goal = await prisma.goal.create({
+    data: {
       userId,
       name,
-      description || null,
+      description: description ?? null,
       startDate,
-      targetDate
-    ]
-  )
+      targetDate,
+    },
+  });
 
-  return findGoalById(result.insertId, userId)
-} */
+  return findGoalById(goal.id);
+};
 
 /* export const updateGoal = async (
   id,

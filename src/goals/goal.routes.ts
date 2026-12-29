@@ -3,7 +3,7 @@ import { Router } from 'express'
 import {
   getGoals,
   getGoalById,
-  // createNewGoal,
+  createNewGoal,
   // updateExistingGoal,
   // deleteExistingGoal
 } from './goal.controller.js'
@@ -14,7 +14,7 @@ router.get('/', getGoals)
 
 router.get('/:id', getGoalById)
 
-// router.post('/', createNewGoal)
+router.post('/', createNewGoal)
 
 // router.patch('/:id', updateExistingGoal)
 

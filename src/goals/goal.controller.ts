@@ -2,7 +2,7 @@ import type { Request, Response } from "express";
 import {
   findGoalsByUserId,
   findGoalById,
-  // createGoal,
+  createGoal,
   // updateGoal,
   // deleteGoal
 } from "./goal.model.js";
@@ -44,16 +44,15 @@ export const getGoals = async (req: Request, res: Response) => {
 export const getGoalById = async (req: Request, res: Response) => {
   try {
     const { id } = req.params
-    const { userId } = req.query
 
-    if (!userId) {
+    if (!id) {
       return res.status(400).json({
         success: false,
-        message: 'User ID es requerido'
+        message: 'ID es requerido'
       })
     }
 
-    const goal = await findGoalById(String(id), String(userId))
+    const goal = await findGoalById(String(id))
 
     if (!goal) {
       return res.status(404).json({
@@ -76,7 +75,7 @@ export const getGoalById = async (req: Request, res: Response) => {
   }
 }
 
-/* export const createNewGoal = async (req, res) => {
+export const createNewGoal = async (req: Request, res: Response) => {
   try {
     const {
       userId,
@@ -93,7 +92,7 @@ export const getGoalById = async (req: Request, res: Response) => {
       })
     }
 
-    const goal = await createGoal({
+    await createGoal({
       userId,
       name,
       description,
@@ -113,7 +112,7 @@ export const getGoalById = async (req: Request, res: Response) => {
       message: 'Internal server error'
     })
   }
-} */
+}
 
 /* export const updateExistingGoal = async (req, res) => {
   try {
